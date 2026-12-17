@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ôn tập Lịch sử 12</title>
-<meta name="claude:search" content="Trắc nghiệm ôn thi Lịch sử 12 học kì I bằng tiếng Việt, 55 câu, chơi kiểu game quiz có trợ giúp và bảng tổng kết. Giao diện Giáng sinh có tuyết rơi.">
+<meta name="claude:search" content="Trắc nghiệm ôn thi Lịch sử 12 học kì I bằng tiếng Việt, 55 câu, chơi kiểu game quiz có trợ giúp và bảng tổng kết. Giao diện Giáng sinh.">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#ede9df;--card:#f8f6f0;--text:#1d2533;--muted:#596275;--line:#d2ccbd;--nav:#1d2533;--navtext:#ede9df;--red:#c02b45;--amber:#f5a55a;--ok:#22704a;--okbg:#dcebdd;--bad:#b0243c;--badbg:#f3dbdc;color-scheme:light}
@@ -95,14 +95,20 @@ h1{color:var(--red)}
 .qbox{border:4px solid #7fc0ea;box-shadow:0 6px 0 var(--line)}
 .opt,.opt:nth-child(1){border-radius:22px}
 .opt:nth-child(1){background:#c9354b}.opt:nth-child(2){background:#1f7a52}.opt:nth-child(3){background:#2470ad}.opt:nth-child(4){background:#7a4fa3}
-.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
-.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 4px #6fb3e6;animation:fall linear infinite}
-@keyframes fall{to{transform:translate(30px,105vh)}}
-@media(prefers-reduced-motion:reduce){.snow{display:none}}
+
+body{background:linear-gradient(160deg,#dcefff,#f4fbf6 50%,#fdeef0) fixed}
+:root[data-theme=dark] body{background:linear-gradient(160deg,#0f2440,#12303a 55%,#2a1c38) fixed}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:2px solid #2f7fc1;border-radius:14px;padding:4px 14px;font-weight:900}
+.chip.score{border-color:#1f8a5b}
+.chip.fire{border-color:#f08a24;background:linear-gradient(#fff6e0,#ffe0c2);color:#9a3c00}
+.chip.fire span{display:inline-block;animation:flame .6s ease-in-out infinite alternate}
+@keyframes flame{to{transform:scale(1.25) rotate(6deg)}}
+.spark{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:reduce){.chip.fire span{animation:none}}
 </style>
 </head>
 <body>
-<div class="snow" id="snow" aria-hidden="true"></div>
 <header><div class="bar"><button id="home">Ôn tập Lịch sử 12</button><button id="theme"></button></div></header>
 <main id="app"></main>
 <script>
@@ -149,8 +155,8 @@ function start(ids){
 function question(top){
   if(top!==false&&view!=='quiz')scrollTo(0,0);view='quiz';const r=store.run,q=DATA[r.ids[r.i]-1];r.pu=r.pu||{half:2,dbl:1,keep:1};r.picks=r.picks||{};
   r.order=r.order||(store.shA?shuffle([0,1,2,3]):[0,1,2,3]);save();
-  app.innerHTML=`<div class="top"><div class="muted">Câu ${r.i+1}/${r.ids.length}, đúng ${r.right} (số trong đề: ${q.id}). Điểm ${r.score||0}, chuỗi ${r.streak||0}</div><button class="btn" id="exit">Thoát bài làm</button></div><div class="track"><i style="width:${r.i/r.ids.length*100}%"></i></div>
-  <div class="qbox"><h2>${q.q}</h2></div><div class="opts">${r.order.map((o,n)=>`<button class="opt" data-o="${o}"><b>${L[n]}</b><span>${q.opts[o]}</span></button>`).join('')}</div><div class="row pu">${[['half','50:50'],['dbl','Nhân đôi điểm'],['keep','Giữ chuỗi']].map(([k,t])=>`<button class="btn ${r[k]?'on':''}" data-p="${k}" ${!r.pu[k]||r[k]||r.picked!=null||r.retry?'disabled':''}>${t} (${r.pu[k]})</button>`).join('')}</div><div id="after" aria-live="polite"></div>`;
+  app.innerHTML=`<div class="top"><div class="chips"><div class="chip">Câu ${r.i+1}/${r.ids.length}</div><div class="chip score">Điểm <span id="sc">${r.score||0}</span></div><div class="chip fire"><span>🔥</span> Chuỗi <b id="st">${r.streak||0}</b></div></div><button class="btn" id="exit">Thoát bài làm</button></div><div class="track"><i style="width:${r.i/r.ids.length*100}%"></i></div>
+  <div class="qbox"><h2>${q.q}</h2><small class="muted">Số trong đề: ${q.id}</small></div><div class="opts">${r.order.map((o,n)=>`<button class="opt" data-o="${o}"><b>${L[n]}</b><span>${q.opts[o]}</span></button>`).join('')}</div><div class="row pu">${[['half','50:50'],['dbl','Nhân đôi điểm'],['keep','Giữ chuỗi']].map(([k,t])=>`<button class="btn ${r[k]?'on':''}" data-p="${k}" ${!r.pu[k]||r[k]||r.picked!=null||r.retry?'disabled':''}>${t} (${r.pu[k]})</button>`).join('')}</div><div id="after" aria-live="polite"></div>`;
   $('exit').onclick=home;
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p;r.pu[k]--;r[k]=k==='half'?shuffle([0,1,2,3].filter(o=>o!==q.ans)).slice(0,2):true;question()});
   app.querySelectorAll('.opt').forEach(b=>{if(r.half&&r.half.includes(+b.dataset.o)){b.disabled=true;b.classList.add('hid')}});
@@ -163,10 +169,20 @@ function answer(q,o){
   r.picked=o;store.seen[q.id]=1;
   if(!r.retry){
     r.picks[q.id]=o;
-    if(o===q.ans){r.streak=(r.streak||0)+1;r.score=(r.score||0)+(500+Math.min(r.streak,6)*50)*(r.dbl?2:1);r.right++;if(q.id in store.wrong&&++store.wrong[q.id]>=2)delete store.wrong[q.id]}
+    if(o===q.ans){r.streak=(r.streak||0)+1;r.score=(r.score||0)+(500+Math.min(r.streak,6)*50)*(r.dbl?2:1);r.right++;r.gift=r.right%2===0?['half','dbl','keep'][Math.random()*3|0]:null;if(r.gift)r.pu[r.gift]++;fireworks();if(q.id in store.wrong&&++store.wrong[q.id]>=2)delete store.wrong[q.id]}
     else{if(!r.keep)r.streak=0;store.wrong[q.id]=0;r.missed.push(q.id)}
   }
   save();reveal(q,o);
+  $('sc').textContent=r.score||0;$('st').textContent=r.streak||0;
+  if(r.gift){const n={half:'50:50',dbl:'Nhân đôi điểm',keep:'Giữ chuỗi'};$('after').insertAdjacentHTML('afterbegin',`<p class="ans">Quà tặng: thêm 1 lượt ${n[r.gift]}.</p>`);app.querySelector(`[data-p=${r.gift}]`).textContent=`${n[r.gift]} (${r.pu[r.gift]})`;r.gift=null}
+}
+
+function fireworks(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let b=0;b<3;b++){const x=(20+Math.random()*60)*innerWidth/100,y=(15+Math.random()*40)*innerHeight/100;
+    for(let n=0;n<18;n++){const p=document.createElement('i'),a=n/18*6.283,d=50+Math.random()*50;p.className='spark';
+      p.style.cssText=`left:${x}px;top:${y}px;background:${['#e5384f','#1f9d62','#2f8fd8','#ffb703'][(n+b)%4]}`;document.body.appendChild(p);
+      p.animate([{transform:'none',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+25}px) scale(.3)`,opacity:0}],{duration:800,delay:b*150,easing:'ease-out',fill:'both'}).onfinish=()=>p.remove()}}
 }
 
 function reveal(q,o){
@@ -199,7 +215,6 @@ addEventListener('keydown',e=>{
   else if(k==='enter'&&$('next')&&e.target.tagName!=='BUTTON')next();
 });
 setTheme();home();
-for(let n=0;n<40;n++){const f=document.createElement('i'),z=4+Math.random()*6;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;$('snow').appendChild(f)}
 </script>
 </body>
 </html>
