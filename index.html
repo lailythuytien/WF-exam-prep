@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ôn tập Lịch sử 12</title>
+<meta name="claude:search" content="Trắc nghiệm ôn thi Lịch sử 12 học kì I bằng tiếng Việt, 55 câu, chơi kiểu game quiz có trợ giúp và bảng tổng kết. Giao diện Giáng sinh có tuyết rơi.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ede9df;--card:#f8f6f0;--text:#1d2533;--muted:#596275;--line:#d2ccbd;--nav:#1d2533;--navtext:#ede9df;--red:#c02b45;--amber:#f5a55a;--ok:#22704a;--okbg:#dcebdd;--bad:#b0243c;--badbg:#f3dbdc;color-scheme:light}
+:root[data-theme=dark]{--bg:#121824;--card:#1d2533;--text:#ede9df;--muted:#a9afbc;--line:#343e50;--nav:#0d121c;--red:#f0687f;--ok:#7fd1a3;--okbg:#1b3a30;--bad:#ff8fa0;--badbg:#44232f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+header{background:var(--nav);color:var(--navtext);position:sticky;top:0;z-index:2;padding-top:env(safe-area-inset-top)}
+.bar,main{max-width:780px;margin:auto;padding:0 18px}
+.bar{display:flex;justify-content:space-between;align-items:center;height:58px}
+.bar button{background:none;border:0;color:inherit;padding:8px 0;font-weight:500}
+main{padding-top:28px;padding-bottom:calc(48px + env(safe-area-inset-bottom))}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.3;margin:0 0 10px}
+h1{font-size:clamp(2rem,7vw,3rem)}
+h2{font-size:clamp(1.2rem,4vw,1.5rem)}
+.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:2px solid var(--text);margin:24px 0}
+.stats div{padding:12px 4px;font-size:.85rem;color:var(--muted)}
+.stats b{display:block;font:600 1.8rem "Source Serif 4",serif;color:var(--text)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.btn{min-height:46px;padding:10px 20px;border:1px solid var(--text);border-radius:3px;background:transparent;font-weight:600}
+.btn.main{background:var(--text);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+fieldset{border:0;padding:0;margin:20px 0}
+label{display:flex;gap:10px;align-items:center;padding:8px 0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--red)}
+input[type=number]{width:72px;padding:8px;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:3px;font:inherit}
+.track{height:4px;background:var(--line);margin:8px 0 24px}
+.track i{display:block;height:100%;background:var(--amber)}
+.opt{display:flex;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 16px;margin:10px 0}
+@media(hover:hover){.opt:not(:disabled):hover{border-color:var(--text)}}
+.opt:disabled{cursor:default}
+.opt b{min-width:1.2em;color:var(--red)}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad)}
+.opt.ok b{color:var(--ok)}
+.note{border-left:3px solid var(--amber);padding-left:12px;font-size:.9rem}
+.item{border-top:1px solid var(--line);padding:14px 0}
+
+:root{--bg:#f3eefa;--card:#fff;--text:#24102f;--muted:#6d5c7a;--line:#ded3ea;--nav:#461a56;--navtext:#fff;--red:#8854c0;--amber:#fbbf3a;--ok:#0f7a4f;--okbg:#d5f2e3;--bad:#c22f55;--badbg:#fbdbe3}
+:root[data-theme=dark]{--bg:#1c0b26;--card:#2e1540;--text:#fff;--muted:#c4b3d1;--line:#4d2d63;--nav:#10051a;--red:#c59bf0;--ok:#4ee0a0;--okbg:#173f34;--bad:#ff85a3;--badbg:#4d1b31}
+body{font-family:Nunito,system-ui,sans-serif;font-weight:700;min-height:100vh}
+h1,h2,.stats b{font-family:Nunito,system-ui,sans-serif;font-weight:900}
+.bar,main{max-width:1100px}
+.stats{border:0;gap:10px}
+.stats div{background:var(--card);border-radius:14px;padding:14px}
+.btn{border:0;border-radius:10px;background:var(--card);box-shadow:0 4px 0 var(--line);font-weight:800}
+.btn.main{background:#8854c0;color:#fff;box-shadow:0 4px 0 #5d3488}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.track{height:10px;border-radius:9px;overflow:hidden}
+.track i{background:#a86fe0}
+.qbox{background:var(--card);border-radius:18px;min-height:190px;display:grid;place-items:center;text-align:center;padding:24px}
+.qbox h2{margin:0;font-size:clamp(1.2rem,3vw,1.8rem)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.opt{margin:0;border:0;border-radius:14px;color:#fff;min-height:230px;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:1.1rem;box-shadow:0 6px 0 rgba(0,0,0,.28);position:relative}
+.opt b,.opt.ok b{position:absolute;top:10px;right:14px;color:#fff;opacity:.75}
+.opt:nth-child(1){background:#2f6dae}.opt:nth-child(2){background:#23848d}.opt:nth-child(3){background:#b97a0c}.opt:nth-child(4){background:#c4415f}
+@media(hover:hover){.opt:not(:disabled):hover{filter:brightness(1.12)}}
+.opt.ok{background:#12965a!important;outline:4px solid #7dffc0}
+.opt.bad{background:#b3163f!important}
+.opt:disabled:not(.ok):not(.bad){opacity:.35}
+@media(max-width:760px){.opts{grid-template-columns:1fr}.opt{min-height:72px;padding-right:40px;font-size:1rem}.qbox{min-height:140px;padding:18px}}
+
+html{font-size:clamp(14px,1.2vw + 10px,16px)}
+h1{font-size:clamp(1.6rem,5vw,2.6rem)}
+.qbox h2{font-size:clamp(1.05rem,2.4vw,1.6rem)}
+.opt{flex-direction:row;justify-content:flex-start;align-items:center;text-align:left;min-height:110px;padding:14px;font-size:clamp(.95rem,1.4vw,1.05rem)}
+.opts{grid-template-columns:repeat(2,1fr)}
+.opt b,.opt.ok b{position:static;opacity:1;flex:none;width:32px;height:32px;border-radius:8px;background:rgba(0,0,0,.25);display:grid;place-items:center}
+.opt:disabled.hid{opacity:.15}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pu .btn{font-size:.9rem;padding:8px 12px;min-height:40px}
+.pu .on{background:var(--amber);color:#24102f}
+.ans{background:var(--card);border-left:5px solid var(--ok);border-radius:8px;padding:10px 14px}
+@media(max-width:760px){.opts{grid-template-columns:1fr}.opt{min-height:60px;padding:12px}.qbox{min-height:110px;padding:14px}.stats b{font-size:1.4rem}.pu .btn{flex:1}}
+
+:root{--bg:#eaf6ff;--card:#fff;--text:#173a5e;--muted:#4d6b85;--line:#c5ddf0;--nav:#c62d42;--navtext:#fff;--red:#c62d42;--amber:#ffd166;--ok:#17734a;--okbg:#dcf3e6;--bad:#b8243a;--badbg:#fde2e6}
+:root[data-theme=dark]{--bg:#0f2440;--card:#1b365a;--text:#f2f8ff;--muted:#b6cbe2;--line:#35557c;--nav:#8f1f31}
+body{background:linear-gradient(var(--bg) 60%,var(--card));background-attachment:fixed}
+header{border-bottom:8px solid transparent;border-image:repeating-linear-gradient(135deg,#fff 0 10px,#d6334a 10px 20px,#fff 20px 30px,#1f8a5b 30px 40px) 8}
+h1{color:var(--red)}
+.stats div{border-top:6px solid #1f8a5b}
+.stats div:nth-child(2){border-color:#d6334a}.stats div:nth-child(3){border-color:#2f7fc1}
+.btn{border-radius:24px}
+.btn.main{background:#1f7a52;color:#fff;box-shadow:0 4px 0 #125238}
+.track i{background:repeating-linear-gradient(135deg,#d6334a 0 8px,#ff8b98 8px 16px)}
+.qbox{border:4px solid #7fc0ea;box-shadow:0 6px 0 var(--line)}
+.opt,.opt:nth-child(1){border-radius:22px}
+.opt:nth-child(1){background:#c9354b}.opt:nth-child(2){background:#1f7a52}.opt:nth-child(3){background:#2470ad}.opt:nth-child(4){background:#7a4fa3}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 4px #6fb3e6;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<header><div class="bar"><button id="home">Ôn tập Lịch sử 12</button><button id="theme"></button></div></header>
+<main id="app"></main>
+<script>
+const DATA=[{"id":1,"q":"Sự kiện nào sau đây đánh dấu sự ra đời của nước Việt Nam Dân chủ Cộng hòa?","opts":["Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập (2/9/1945).","Đại hội Quốc dân họp tại Tân Trào (8/1945).","Hội nghị toàn quốc của Đảng họp tại Tân Trào (8/1945).","Cuộc Tổng tuyển cử bầu Quốc hội khóa I (1/1946)."],"ans":0},{"id":2,"q":"Nguyên tắc quan trọng nhất của Việt Nam trong việc kí kết Hiệp định Sơ bộ (6-3-1946) và Hiệp định Giơnevơ về Đông Dương (21-7-1954) là","opts":["phân hóa và cô lập cao độ kẻ thù.","đảm bảo giành thắng lợi từng bước.","giữ vững vai trò lãnh đạo của Đảng.","không vi phạm chủ quyền dân tộc."],"ans":3},{"id":3,"q":"Trong thời kì 1954-1975, phong trào nào là mốc đánh dấu bước phát triển của cách mạng ở miền Nam Việt Nam từ thế giữ gìn lực lượng sang thế tiến công?","opts":["\"Đồng khởi\".","Phá \"ấp chiến lược\".","\"Thi đua Ấp Bắc, giết giặc lập công\".","\"Tìm Mỹ mà đánh, lùng ngụy mà diệt\"."],"ans":0},{"id":4,"q":"Cuộc chiến đấu ở các đô thị phía Bắc vĩ tuyến 16 có ý nghĩa như thế nào đối với cuộc kháng chiến chống thực dân Pháp?","opts":["Giải phóng hoàn toàn các đô thị lớn ở phía Bắc vĩ tuyến 16.","Làm phá sản hoàn toàn kế hoạch \"đánh nhanh, thắng nhanh\" của thực dân Pháp.","Tạo điều kiện để cơ quan đầu não kháng chiến rút lui an toàn lên căn cứ địa Việt Bắc.","Buộc thực dân Pháp phải ký hiệp định đình chiến và rút quân khỏi Việt Nam."],"ans":2},{"id":5,"q":"Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam được kí kết trong bối cảnh nào sau đây?","opts":["Mỹ đã chấm dứt hoàn toàn mọi hoạt động quân sự tại Việt Nam.","Chính quyền Sài Gòn đã mất hoàn toàn khả năng kiểm soát miền Nam.","Quân dân miền Bắc đánh bại cuộc tập kích chiến lược bằng máy bay B-52 của Mỹ.","Quân giải phóng đã hoàn thành nhiệm vụ giải phóng miền Nam."],"ans":2},{"id":6,"q":"Sự kiện Chủ tịch Hồ Chí Minh đọc Tuyên ngôn Độc lập ngày 2/9/1945 có ý nghĩa thế nào đối với lịch sử Việt Nam?","opts":["Chấm dứt hoàn toàn ách thống trị của thực dân Pháp ở Việt Nam.","Khẳng định sự ra đời của nước Việt Nam Dân chủ Cộng hòa.","Hoàn thành nhiệm vụ giải phóng dân tộc trên phạm vi cả nước.","Đánh dấu thắng lợi hoàn toàn của cuộc cách mạng dân tộc dân chủ."],"ans":1},{"id":7,"q":"Nhân tố khách quan nào sau đây góp phần dẫn đến thắng lợi của Cách mạng tháng Tám năm 1945 ở Việt Nam?","opts":["Sự lãnh đạo đúng đắn, sáng suốt của Đảng Cộng sản Đông Dương.","Truyền thống yêu nước và tinh thần đoàn kết của nhân dân Việt Nam.","Quá trình chuẩn bị lực lượng cách mạng lâu dài, chu đáo.","Thắng lợi của lực lượng Đồng minh trong cuộc chiến tranh chống phát xít."],"ans":3},{"id":8,"q":"Phong trào Đồng khởi (1959-1960) có ý nghĩa như thế nào đối với cách mạng miền Nam Việt Nam?","opts":["Làm phá sản chiến lược \"Chiến tranh đặc biệt\" của Mỹ.","Chuyển cách mạng miền Nam từ thế giữ gìn lực lượng sang thế tiến công.","Buộc Mỹ phải ký Hiệp định Paris về chấm dứt chiến tranh, lập lại hòa bình ở Việt Nam.","Làm thất bại chiến lược \"Chiến tranh cục bộ\" của Mỹ."],"ans":1},{"id":9,"q":"Khi thực dân Pháp xâm lược Nam Bộ (23/9/1945), Đảng và Chính phủ Việt Nam Dân chủ Cộng hòa đã có hành động nào sau đây?","opts":["Tiến hành đàm phán khẩn cấp với thực dân Pháp.","Tố cáo hành động xâm lược của Pháp trước Liên hợp quốc.","Điều động toàn bộ lực lượng quân đội vào Nam chiến đấu.","Huy động cả nước chi viện sức người, sức của cho Nam Bộ."],"ans":3},{"id":10,"q":"Nội dung nào sau đây phản ánh đúng thuận lợi cơ bản của Việt Nam sau Cách mạng tháng Tám năm 1945?","opts":["Quân đội các nước Đồng minh kéo vào Việt Nam giải giáp quân Nhật.","Chính quyền cách mạng được thành lập nhưng còn non trẻ.","Nhân dân đã giành được quyền làm chủ, tin tưởng và ủng hộ chính quyền cách mạng.","Thực dân Pháp có âm mưu và hành động trở lại xâm lược Việt Nam."],"ans":2},{"id":11,"q":"Cuộc kháng chiến chống Pháp của nhân dân Việt Nam (1945-1954) diễn ra trong bối cảnh nào?","opts":["Chế độ xã hội chủ nghĩa ở Liên Xô khủng hoảng sâu sắc.","Nguy cơ chiến tranh thế giới đe dọa toàn nhân loại.","Quan hệ quốc tế bị chi phối bởi trật tự hai cực I-an-ta.","Trật tự thế giới đa cực đang trong giai đoạn hình thành."],"ans":2},{"id":12,"q":"Đảng, Chính phủ và Chủ tịch Hồ Chí Minh quyết định phát động cuộc kháng chiến toàn quốc chống thực dân Pháp xâm lược (19/12/1946) là do","opts":["quá trình chuẩn bị lực lượng của Việt Nam cho cuộc kháng chiến đã hoàn tất.","Pháp ráo riết chuẩn bị lực lượng quân sự để tiến hành xâm lược Việt Nam.","Việt Nam không thể tiếp tục sử dụng biện pháp hòa hoãn với Pháp được nữa.","Việt Nam đã tranh thủ được sự ủng hộ của Liên Xô và một số nước khác."],"ans":2},{"id":13,"q":"Trong Cách mạng tháng Tám (1945), khởi nghĩa thắng lợi ở địa phương nào đã có tác động lớn đến các địa phương khác?","opts":["Bắc Giang.","Hà Tĩnh.","Quảng Nam.","Huế."],"ans":2},{"id":14,"q":"Dồn dân lập \"ấp chiến lược\" là thủ đoạn cơ bản, được coi là \"xương sống\" của chiến lược chiến tranh nào của Mỹ ở miền Nam Việt Nam?","opts":["Chiến tranh đặc biệt.","Chiến tranh cục bộ.","Việt Nam hóa chiến tranh.","Chiến tranh phá hoại miền Bắc."],"ans":0},{"id":15,"q":"Ý nào sau đây là một trong những kết quả quan trọng của Chiến dịch Biên giới thu - đông năm 1950?","opts":["Làm phá sản hoàn toàn Kế hoạch Navarre của thực dân Pháp.","Giành quyền chủ động trên chiến trường chính Bắc Bộ.","Buộc thực dân Pháp phải ký Hiệp định Sơ bộ.","Giải phóng một vùng biên giới rộng lớn, khai thông đường liên lạc quốc tế."],"ans":3},{"id":16,"q":"Bài học kinh nghiệm nổi bật về nghệ thuật lãnh đạo của Đảng trong Cách mạng tháng Tám năm 1945 là","opts":["chỉ sử dụng đấu tranh ngoại giao.","chủ động tạo thời cơ và kịp thời chớp thời cơ.","tránh tập hợp các lực lượng xã hội khác nhau.","chỉ tiến hành khởi nghĩa ở các đô thị lớn."],"ans":1},{"id":17,"q":"Việc kí Hiệp định Paris năm 1973 đã tác động như thế nào đến so sánh lực lượng trên chiến trường miền Nam Việt Nam?","opts":["Làm cho chính quyền Sài Gòn nhanh chóng sụp đổ.","Chấm dứt hoàn toàn nguồn viện trợ của Mỹ cho chính quyền Sài Gòn.","Tạo điều kiện để đất nước thống nhất về mặt nhà nước.","Buộc Mỹ rút hết quân về nước, tạo sự thay đổi có lợi cho cách mạng miền Nam."],"ans":3},{"id":18,"q":"Đại hội quốc dân họp ở Tân Trào (16 - 17/8/1945) đã lập Ủy ban dân tộc giải phóng Việt Nam do ai làm Chủ tịch?","opts":["Trường Chinh.","Võ Nguyên Giáp.","Phạm Văn Đồng.","Hồ Chí Minh."],"ans":3},{"id":19,"q":"Chiến dịch nào là chiến dịch tiến công lớn đầu tiên của bộ đội chủ lực Việt Nam trong cuộc kháng chiến chống thực dân Pháp?","opts":["Chiến dịch Việt Bắc thu - đông năm 1947.","Chiến dịch Biên giới thu - đông năm 1950.","Chiến dịch Trung du năm 1950-1951.","Chiến dịch Điện Biên Phủ năm 1954."],"ans":1},{"id":20,"q":"Cuộc kháng chiến chống Mỹ, cứu nước (1954-1975) có điểm mới nào sau đây so với cuộc kháng chiến chống Pháp (1945-1954)?","opts":["Tiến hành đồng thời nhiệm vụ kháng chiến và xây dựng đất nước.","Diễn ra lâu dài, gian khổ và kết thúc bằng hiệp định hòa bình.","Phản ánh sâu sắc mâu thuẫn Đông - Tây và tình trạng chiến tranh lạnh.","Có sự kết hợp giữa chiến tranh với khởi nghĩa trong cách mạng."],"ans":2},{"id":21,"q":"Trong chiến lược \"Chiến tranh cục bộ\" (1965-1968), Mỹ sử dụng lực lượng quân sự nào làm nòng cốt trên chiến trường miền Nam Việt Nam?","opts":["Quân Mỹ, quân đồng minh của Mỹ và quân đội Sài Gòn.","Quân Mỹ phối hợp với quân đội Sài Gòn và cố vấn quân sự.","Quân Pháp phối hợp với quân đội Sài Gòn và cố vấn Mỹ.","Quân đội Sài Gòn phối hợp với lực lượng cố vấn quân sự Mỹ"],"ans":0},{"id":22,"q":"Trong Cách mạng tháng Tám (1945), khởi nghĩa thắng lợi ở địa phương nào đã tác động lớn đến các địa phương khác?","opts":["Bắc Giang.","Hà Tĩnh.","Quảng Nam.","Sài Gòn."],"ans":2},{"id":23,"q":"Điểm nào sau đây là khó khăn của Việt Nam sau Cách mạng tháng Tám năm 1945?","opts":["Trên đất nước còn khoảng sáu vạn quân Nhật chờ giải giáp.","Hệ thống xã hội chủ nghĩa đang hình thành.","Phong trào giải phóng dân tộc dâng cao ở các nước thuộc địa.","Nhân dân đã giành quyền làm chủ và đồng lòng ủng hộ cách mạng."],"ans":0},{"id":24,"q":"Việc vua Bảo Đại tuyên bố thoái vị ngày 30/8/1945 có ý nghĩa như thế nào đối với tiến trình Cách mạng tháng Tám năm 1945 ở Việt Nam?","opts":["Đánh dấu sự sụp đổ hoàn toàn của chế độ phong kiến Việt Nam.","Đánh dấu sự kết thúc hoàn toàn ách thống trị của thực dân Pháp.","Khẳng định sự ra đời của nước Việt Nam Dân chủ Cộng hòa.","Đánh dấu thắng lợi hoàn toàn của cuộc kháng chiến chống ngoại xâm."],"ans":0},{"id":25,"q":"Một trong những bài học kinh nghiệm rút ra từ thắng lợi của Cách mạng tháng Tám năm 1945 có thể vận dụng trong sự nghiệp xây dựng và bảo vệ Tổ quốc Việt Nam hiện nay là","opts":["xây dựng lực lượng vũ trang nhân dân là nhiệm vụ hàng đầu.","tăng cường liên minh chiến đấu giữa ba nước Đông Dương.","kết hợp đấu tranh quân sự với đấu tranh chính trị, ngoại giao.","kết hợp sức mạnh của dân tộc với sức mạnh của thời đại."],"ans":3},{"id":26,"q":"Thắng lợi của Cách mạng tháng Tám ở Việt Nam năm 1945 góp phần","opts":["làm cho hệ thống thuộc địa của chủ nghĩa xã hội trên toàn cầu bị suy yếu.","chọc thủng khâu quan trọng nhất trong hệ thống thuộc địa của chủ nghĩa đế quốc.","khiến cho chiến lược toàn cầu của Mỹ ở khu vực Đông Nam Á bị đảo lộn.","chứng tỏ sự lãnh đạo đúng đắn và sáng suốt của Đảng Cộng sản Việt Nam."],"ans":1},{"id":27,"q":"Tháng 2/1951, Đại hội đại biểu lần thứ II của Đảng đã quyết định nội dung nào sau đây?","opts":["Thành lập Mặt trận Liên hiệp quốc dân Việt Nam.","Thông qua Luật Cải cách ruộng đất.","Đưa Đảng ra hoạt động công khai với tên mới là Đảng Lao động Việt Nam.","Phát động cuộc vận động sản xuất và tiết kiệm."],"ans":2},{"id":28,"q":"Mặt trận nào được thành lập trên cơ sở hợp nhất Mặt trận Việt Minh và Hội Liên Việt?","opts":["Mặt trận Dân chủ Đông Dương.","Mặt trận Thống nhất dân tộc phản đế Đông Dương.","Mặt trận Liên Việt.","Mặt trận Dân tộc giải phóng miền Nam Việt Nam."],"ans":2},{"id":29,"q":"Thực tiễn 30 năm chiến tranh cách mạng Việt Nam (1945 - 1975) cho thấy: Hậu phương của chiến tranh nhân dân","opts":["không thể phân biệt rạch ròi với tiền tuyến chỉ bằng yếu tố không gian.","ở phía sau và phân biệt rạch ròi với tiền tuyến bằng yếu tố không gian.","luôn ở phía sau và bảo đảm cung cấp sức người, sức của cho tiền tuyến.","là đối xứng của tiền tuyến, thực hiện nhiệm vụ chi viện cho tiền tuyến."],"ans":0},{"id":30,"q":"Mục tiêu cơ bản của Kế hoạch 5 năm lần thứ nhất (1961-1965) ở miền Bắc Việt Nam là gì?","opts":["Hoàn thành cải cách ruộng đất.","Đánh bại chiến tranh phá hoại của Mỹ.","Chi viện trực tiếp cho chiến trường miền Nam bằng lực lượng vũ trang.","Xây dựng bước đầu cơ sở vật chất - kĩ thuật của chủ nghĩa xã hội."],"ans":3},{"id":31,"q":"Đêm 22 rạng sáng 23/9/1945, thực dân Pháp có hành động nào dưới đây, mở đầu cuộc chiến tranh xâm lược Việt Nam lần thứ hai?","opts":["Xả súng vào cuộc mít tinh chào mừng \"Ngày Độc lập\" của nhân dân Sài Gòn.","Đánh úp trụ sở Ủy ban hành chính Nam Bộ và cơ quan tự vệ thành phố Sài Gòn.","Gửi tối hậu thư cho Chính phủ Việt Nam Dân chủ Cộng hòa.","Tấn công lực lượng ta ở các đô thị phía Bắc vĩ tuyến 16."],"ans":1},{"id":32,"q":"Việc thành lập Ủy ban Khởi nghĩa toàn quốc và ban bố \"Quân lệnh số 1\" (ngày 13/8/1945) thể hiện điều gì trong quá trình chuẩn bị Tổng khởi nghĩa tháng Tám năm 1945?","opts":["Quân Đồng minh đã vào Đông Dương để giải giáp quân Nhật.","Đảng chủ động nắm bắt thời cơ, kịp thời phát lệnh Tổng khởi nghĩa trong cả nước.","Chính phủ Trần Trọng Kim đã tự nguyện trao chính quyền cho Việt Minh.","Tổng khởi nghĩa đã giành thắng lợi hoàn toàn trên phạm vi cả nước."],"ans":1},{"id":33,"q":"Vì sao Cách mạng tháng Tám năm 1945 ở Việt Nam được đánh giá là một cuộc cách mạng ít đổ máu?","opts":["Vì quân Nhật chủ động trao trả chính quyền cho nhân dân Việt Nam.","Vì cách mạng nhận được sự hỗ trợ quân sự trực tiếp từ quân Đồng minh.","Vì Đảng đã kịp thời chớp thời cơ, phát huy sức mạnh đoàn kết toàn dân.","Vì lực lượng cách mạng chỉ tập trung đấu tranh tại các đô thị lớn."],"ans":2},{"id":34,"q":"Chiến dịch Việt Bắc thu - đông năm 1947 kết thúc thắng lợi có ý nghĩa gì?","opts":["Làm thất bại hoàn toàn chiến lược \"đánh nhanh, thắng nhanh\" của Pháp.","Giải phóng khu vực biên giới Việt - Trung, mở đường liên lạc quốc tế.","Làm phá sản bước đầu Kế hoạch Navarre của thực dân Pháp.","Buộc Pháp phải kí Hiệp định Genève và rút quân về nước."],"ans":0},{"id":35,"q":"Mục đích của Mỹ khi dựng lên chính quyền Ngô Đình Diệm ở miền Nam Việt Nam sau Hiệp định Genève là gì?","opts":["Hỗ trợ Việt Nam tổ chức tổng tuyển cử để thống nhất đất nước.","Giúp nhân dân miền Nam xây dựng chế độ xã hội chủ nghĩa.","Biến miền Nam thành thuộc địa kiểu mới và căn cứ quân sự của Mỹ.","Rút quân khỏi Đông Dương, trao trả độc lập cho Việt Nam."],"ans":2},{"id":36,"q":"Hiệp định Sơ bộ ngày 06/3/1946 được kí kết trong bối cảnh nào?","opts":["Pháp đã công nhận Việt Nam là quốc gia độc lập hoàn toàn.","Pháp và Trung Hoa Dân quốc kí Hiệp ước Hoa - Pháp.","Cuộc kháng chiến toàn quốc đã kết thúc.","Quân Pháp đã rút khỏi miền Bắc Việt Nam."],"ans":1},{"id":37,"q":"Trong chiến lược \"Chiến tranh đặc biệt\" (1961-1965), Mỹ sử dụng lực lượng quân sự nào làm nòng cốt ở miền Nam Việt Nam?","opts":["Quân đội Mỹ trực tiếp tham chiến trên chiến trường.","Quân đội Mỹ, quân đồng minh và quân đội Sài Gòn.","Quân đội Sài Gòn dưới sự chỉ huy của cố vấn Mỹ.","Quân đội Sài Gòn phối hợp với lực lượng quân sự Mỹ."],"ans":2},{"id":38,"q":"Kế hoạch Navarre được thực dân Pháp đề ra năm 1953 nhằm","opts":["giành thắng lợi quân sự quyết định trong vòng 18 tháng.","mở rộng chiến tranh ra toàn bộ Đông Nam Á.","đưa quân Pháp rút khỏi Đông Dương ngay lập tức.","thiết lập chính quyền mới ở miền Bắc."],"ans":0},{"id":39,"q":"Điểm giống nhau về ý nghĩa giữa cuộc Tổng tiến công và nổi dậy Xuân 1975 và Chiến dịch Điện Biên Phủ năm 1954 ở Việt Nam là","opts":["buộc kẻ thù phải kí hiệp định chấm dứt chiến tranh.","sử dụng chiến thuật đánh nhanh, thắng nhanh.","đưa đến thắng lợi cuối cùng một cuộc kháng chiến.","đánh dấu bước ngoặt quyết định của cuộc kháng chiến."],"ans":2},{"id":40,"q":"Một trong những nội dung cơ bản của đường lối kháng chiến chống thực dân Pháp (1945-1954) là","opts":["đoàn kết toàn dân trong đấu tranh chính trị.","thực hiện chủ trương \"vườn không nhà trống\".","tiến hành cuộc kháng chiến toàn dân.","tập trung lực lượng đánh nhanh, thắng nhanh."],"ans":2},{"id":41,"q":"Thắng lợi quân sự nào tạo cơ sở quan trọng để đi đến kí kết hiệp định Geneve năm 1954?","opts":["Chiến dịch Việt Bắc thu - đông.","Chiến dịch biên giới thu - đông.","Chiến dịch Điện Biên Phủ.","Chiến dịch Hòa Bình."],"ans":2},{"id":42,"q":"Ngày 15/8/1945, sự kiện nào dưới đây diễn ra, tạo điều kiện khách quan thuận lợi cho Tổng khởi nghĩa ở Việt Nam?","opts":["Mỹ ném bom nguyên tử xuống thành phố Hiroshima.","Hồng quân Liên Xô tấn công đạo quân Quan Đông của Nhật Bản.","Nhật Bản tuyên bố đầu hàng Đồng minh không điều kiện.","Hội nghị Potsdam bế mạc."],"ans":2},{"id":43,"q":"Thắng lợi nào buộc Mỹ phải chấm dứt không điều kiện chiến tranh phá hoại miền Bắc lần thứ nhất và chấp nhận đàm phán ở Paris?","opts":["Chiến thắng Bình Giã.","Tổng tiến công và nổi dậy Xuân Mậu Thân 1968.","Chiến thắng Phước Long.","Chiến dịch Tây Nguyên"],"ans":1},{"id":44,"q":"Thắng lợi của cuộc kháng chiến chống thực dân Pháp (1945-1954) có ý nghĩa quốc tế như thế nào?","opts":["Làm sụp đổ hoàn toàn hệ thống thuộc địa của chủ nghĩa đế quốc.","Cổ vũ phong trào giải phóng dân tộc ở châu Á, châu Phi và khu vực Mỹ La-tinh.","Đưa chủ nghĩa xã hội trở thành hệ thống duy nhất trên thế giới.","Chấm dứt hoàn toàn chủ nghĩa thực dân trên phạm vi toàn cầu."],"ans":1},{"id":45,"q":"Cuôc chiêń đấu của quân dân Hà Nội (từ ngày 19 - 12 - 1946 đến ngày 17 - 2 - 1947) đã","opts":["đẩy quân Pháp rơi vào tình thế phòng ngự bị động.","tiêu diệt được một bộ phận sinh lực của quân Pháp.","giải phóng được một địa bàn chiến lược quan trọng.","buộc thực dân Pháp phải chuyển sang đánh lâu dài."],"ans":3},{"id":46,"q":"Nhiệm vụ nổi bật của cách mạng miền Nam Việt Nam trong giai đoạn 1954-1960 là gì?","opts":["Tiến hành đấu tranh vũ trang, đánh bại các chiến lược chiến tranh của Mỹ.","Đấu tranh đòi thi hành Hiệp định Genève, giữ gìn và phát triển lực lượng.","Kết hợp đấu tranh quân sự với đấu tranh ngoại giao, buộc Mỹ rút quân về nước.","Tiến hành đồng khởi trên toàn miền Nam, thành lập chính quyền cách mạng."],"ans":1},{"id":47,"q":"Hội nghị lần thứ 15 Ban Chấp hành Trung ương Đảng (01/1959) đã quyết định","opts":["chuyển cách mạng miền Nam sang đấu tranh hòa bình hợp pháp.","tiến hành Tổng tiến công và nổi dậy trên toàn miền Nam.","thành lập Mặt trận Dân tộc Giải phóng miền Nam Việt Nam.","để nhân dân miền Nam sử dụng bạo lực cách mạng chống Mỹ - Diệm."],"ans":3},{"id":48,"q":"Sự kiện nào đánh dấu Chiến dịch Hồ Chí Minh toàn thắng?","opts":["Quân ta tiêu diệt căn cứ Phan Rang và Xuân Lộc.","Năm cánh quân đồng loạt tiến vào trung tâm thành phố Sài Gòn.","Lá cờ cách mạng tung bay trên nóc Dinh Độc Lập lúc 11 giờ 30 phút ngày 30/4/1975.","Toàn bộ miền Nam cùng các đảo và quần đảo được giải phóng ngày 2/5/1975."],"ans":2},{"id":49,"q":"Cuộc Tiến công chiến lược Đông - Xuân 1953-1954 ở Việt Nam không có ý nghĩa nào sau đây?","opts":["Giáng đòn quyết định vào ý chí xâm lược của thực dân Pháp.","Bước đầu làm phá sản kế hoạch Nava của thực dân Pháp.","Khẳng định sự lãnh đạo đúng đắn, sáng suốt của Đảng.","Tạo điều kiện cho chiến dịch Điện Biên Phủ thắng lợi."],"ans":0},{"id":50,"q":"Đại hội quốc dân họp ở Tân Trào (16 - 17/8/1945) đã quyết định vấn đề nào sau đây?","opts":["Thành lập Ủy ban quân sự Bắc Kì.","Thành lập Ủy ban dân tộc giải phóng Việt Nam.","Thành lập Ủy ban lâm thời Khu giải phóng.","Thành lập Ủy ban Khởi nghĩa Toàn quốc."],"ans":1},{"id":51,"q":"Thắng lợi của cuộc Tổng tiến công và nổi dậy Xuân năm 1975 được đánh dấu bằng sự kiện nào sau đây?","opts":["Hiệp định Paris về chấm dứt chiến tranh được kí kết.","Chiến dịch Tây Nguyên kết thúc thắng lợi.","Quân đội Sài Gòn thất bại trong chiến dịch Tây Nguyên.","Chiến dịch Hồ Chí Minh kết thúc thắng lợi."],"ans":3},{"id":52,"q":"Sau khi dựng lên sự kiện \"Vịnh Bắc Bộ\" (8/1964), Mỹ đã có hành động nào sau đây?","opts":["Mở rộng chiến tranh phá hoại miền Bắc bằng không quân và hải quân.","Kí Hiệp định Paris, chấm dứt chiến tranh tại Việt Nam.","Triển khai chiến lược \"Việt Nam hóa chiến tranh\" trên toàn miền Nam.","Tuyên bố ngừng ném bom miền Bắc vô điều kiện."],"ans":0},{"id":53,"q":"Nét nổi bật trong nghệ thuật chỉ đạo cuộc Tổng tiến công và nổi dậy Xuân 1975 của Đảng Lao động Việt Nam là","opts":["kết hợp tiến công quân sự với nổi dậy của các lực lượng vũ trang.","bám sát tình hình, ra quyết định chính xác, linh hoạt, đúng thời cơ.","kết hợp tiến công và nổi dậy thần tốc, táo bạo, bất ngờ, chắc thắng.","quyết định tổng công kích, tạo thời cơ để tổng khởi nghĩa thắng lợi."],"ans":2},{"id":54,"q":"Điều khoản nào của Hiệp định Pari năm 1973 có ý nghĩa quyết định đối với sự phát triển của cuộc kháng chiến chống Mĩ, cứu nước?","opts":["Hai bên ngừng bắn và giữ nguyên vị trí ở miền Nam.","Nhân dân miền Nam tự quyết định tương lai chính trị.","Các bên thừa nhận thực tế ở miền Nam có hai chính quyền.","Hoa Kì rút hết quân viễn chinh và quân các nước đồng minh."],"ans":3},{"id":55,"q":"Chiến thắng Điện Biên Phủ (1954) và thắng lợi của trận \"Điện Biên Phủ trên không\" (1972) ở Việt Nam đều cho thấy","opts":["giá trị của trận quyết chiến chiến lược đánh dấu kháng chiến kết thúc thắng lợi.","vai trò quyết định của mặt trận quân sự trong mối quan hệ với chính trị và ngoại giao.","ý nghĩa chiến lược của trận phản công lớn nhất trong cuộc chiến tranh bảo vệ Tổ quốc.","sức mạnh của quân chủ lực khi tấn công vào tổ chức phòng ngự mạnh của đối phương."],"ans":1}];
+// Câu có đáp án trong đề cương cần kiểm tra lại
+const CHECK={13:'Huế',22:'Sài Gòn'};
+const app=document.getElementById('app'),L='ABCD';
+let store={wrong:{},seen:{},shQ:true,shA:true,theme:'light',run:null};
+const save=()=>{}; // không lưu: tải lại trang là xoá hết
+const $=id=>document.getElementById(id);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const wrongIds=()=>Object.keys(store.wrong).map(Number);
+let view='home';
+
+function setTheme(){document.documentElement.dataset.theme=store.theme;$('theme').textContent=store.theme==='dark'?'Chế độ sáng':'Chế độ tối'}
+$('theme').onclick=()=>{store.theme=store.theme==='dark'?'light':'dark';setTheme();save()};
+$('home').onclick=home;
+
+function home(){
+  view='home';const w=wrongIds().length,r=store.run;
+  app.innerHTML=`<h1>Ôn tập Lịch sử 12</h1><p class="muted">Trắc nghiệm cuối học kì I, ${DATA.length} câu từ đề cương.</p>
+  <div class="stats"><div><b>${Object.keys(store.seen).length}/${DATA.length}</b>Đã làm</div><div><b>${w}</b>Đang sai</div><div><b>${DATA.length-Object.keys(store.seen).length}</b>Chưa làm</div></div>
+  <div class="row">${r?`<button class="btn main" id="resume">Làm tiếp câu ${r.i+1}/${r.ids.length}</button>`:''}<button class="btn ${r?'':'main'}" id="all">Làm cả ${DATA.length} câu</button><button class="btn" id="quick">20 câu ngẫu nhiên</button><button class="btn" id="redo" ${w?'':'disabled'}>Luyện lại câu sai (${w})</button></div>
+  <div class="row"><span>Từ câu</span><input id="a" type="number" min="1" max="${DATA.length}" value="1"><span>đến câu</span><input id="b" type="number" min="1" max="${DATA.length}" value="${DATA.length}"><button class="btn" id="range">Làm đoạn này</button></div>
+  <fieldset><label><input id="shQ" type="checkbox" ${store.shQ?'checked':''}>Xáo trộn câu hỏi</label><label><input id="shA" type="checkbox" ${store.shA?'checked':''}>Xáo trộn đáp án</label></fieldset>
+  <p class="muted">Kết quả không được lưu: tải lại hoặc đóng trang là xoá hết. Câu sai được gỡ sau 2 lần trả lời đúng liên tiếp.</p>
+  <button class="btn" id="reset">Người chơi mới</button>`;
+  const all=DATA.map(q=>q.id);
+  if(r)$('resume').onclick=question;
+  $('all').onclick=()=>start(all);
+  $('quick').onclick=()=>start(shuffle([...all]).slice(0,20));
+  $('redo').onclick=()=>start(wrongIds());
+  $('range').onclick=()=>{const x=+$('a').value,y=+$('b').value,s=all.filter(i=>i>=Math.min(x,y)&&i<=Math.max(x,y));if(s.length)start(s)};
+  for(const k of['shQ','shA'])$(k).onchange=e=>{store[k]=e.target.checked;save()};
+  let sure=false;
+  $('reset').onclick=e=>{if(!sure){sure=true;e.target.textContent='Bấm lần nữa để xoá kết quả';return}store.wrong={};store.seen={};store.run=null;save();home()};
+}
+
+function start(ids){
+  ids=[...ids];if(store.shQ)shuffle(ids);
+  store.run={ids,i:0,right:0,missed:[],picks:{},pu:{half:2,dbl:1,keep:1}};question();
+}
+
+function question(top){
+  if(top!==false&&view!=='quiz')scrollTo(0,0);view='quiz';const r=store.run,q=DATA[r.ids[r.i]-1];r.pu=r.pu||{half:2,dbl:1,keep:1};r.picks=r.picks||{};
+  r.order=r.order||(store.shA?shuffle([0,1,2,3]):[0,1,2,3]);save();
+  app.innerHTML=`<div class="top"><div class="muted">Câu ${r.i+1}/${r.ids.length}, đúng ${r.right} (số trong đề: ${q.id}). Điểm ${r.score||0}, chuỗi ${r.streak||0}</div><button class="btn" id="exit">Thoát bài làm</button></div><div class="track"><i style="width:${r.i/r.ids.length*100}%"></i></div>
+  <div class="qbox"><h2>${q.q}</h2></div><div class="opts">${r.order.map((o,n)=>`<button class="opt" data-o="${o}"><b>${L[n]}</b><span>${q.opts[o]}</span></button>`).join('')}</div><div class="row pu">${[['half','50:50'],['dbl','Nhân đôi điểm'],['keep','Giữ chuỗi']].map(([k,t])=>`<button class="btn ${r[k]?'on':''}" data-p="${k}" ${!r.pu[k]||r[k]||r.picked!=null||r.retry?'disabled':''}>${t} (${r.pu[k]})</button>`).join('')}</div><div id="after" aria-live="polite"></div>`;
+  $('exit').onclick=home;
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p;r.pu[k]--;r[k]=k==='half'?shuffle([0,1,2,3].filter(o=>o!==q.ans)).slice(0,2):true;question()});
+  app.querySelectorAll('.opt').forEach(b=>{if(r.half&&r.half.includes(+b.dataset.o)){b.disabled=true;b.classList.add('hid')}});
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(q,+b.dataset.o));
+  if(r.picked!=null)reveal(q,r.picked);
+}
+
+function answer(q,o){
+  const r=store.run;if(r.picked!=null)return;
+  r.picked=o;store.seen[q.id]=1;
+  if(!r.retry){
+    r.picks[q.id]=o;
+    if(o===q.ans){r.streak=(r.streak||0)+1;r.score=(r.score||0)+(500+Math.min(r.streak,6)*50)*(r.dbl?2:1);r.right++;if(q.id in store.wrong&&++store.wrong[q.id]>=2)delete store.wrong[q.id]}
+    else{if(!r.keep)r.streak=0;store.wrong[q.id]=0;r.missed.push(q.id)}
+  }
+  save();reveal(q,o);
+}
+
+function reveal(q,o){
+  app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.o;if(v===q.ans)b.classList.add('ok');else if(v===o)b.classList.add('bad')});
+  $('after').innerHTML=`<p><strong>${o===q.ans?'Chính xác.':'Chưa đúng.'}</strong></p>${o===q.ans?'':`<p class="ans">Đáp án đúng: ${L[store.run.order.indexOf(q.ans)]}. ${q.opts[q.ans]}</p>`}${CHECK[q.id]?`<p class="note">Đề cương ghi đáp án này, nhưng nhiều khả năng đúng phải là ${CHECK[q.id]}. Bạn nên hỏi lại giáo viên.</p>`:''}<div class="row">${o===q.ans?'':'<button class="btn" id="retry">Làm lại câu này</button>'}<button class="btn main" id="next">${store.run.i+1<store.run.ids.length?'Câu tiếp theo':'Xem kết quả'}</button></div>`;
+  app.querySelectorAll('[data-p]').forEach(b=>b.disabled=true);
+  if($('retry'))$('retry').onclick=()=>{const r=store.run;r.retry=true;delete r.picked;delete r.half;if(store.shA)delete r.order;question()};
+  $('next').onclick=next;
+}
+
+function next(){
+  const r=store.run;r.i++;for(const k of['order','picked','half','dbl','keep','retry'])delete r[k];
+  if(r.i<r.ids.length){question();scrollTo(0,0);return}
+  result(r);store.run=null;save();
+}
+
+function result(r){
+  view='result';
+  app.innerHTML=`<h1>${r.right}/${r.ids.length} câu đúng</h1><p class="muted">Đạt ${Math.round(r.right/r.ids.length*100)}%, ${r.score||0} điểm.</p>
+  <div class="row">${r.missed.length?`<button class="btn main" id="again">Làm lại ${r.missed.length} câu vừa sai</button>`:''}<button class="btn" id="back">Về trang chính</button></div>
+  ${[['Câu làm đúng',r.ids.filter(i=>!r.missed.includes(i)),false],['Câu làm sai',r.missed,true]].map(([t,list,bad])=>`<h2 style="margin-top:28px">${t} (${list.length})</h2>${list.map(i=>{const q=DATA[i-1],p=(r.picks||{})[i];return`<div class="item"><strong>Câu ${i}.</strong> ${q.q}${bad&&p!=null?`<br><span style="color:var(--bad)">Bạn chọn: ${q.opts[p]}</span>`:''}<br><span style="color:var(--ok)">Đáp án đúng: ${q.opts[q.ans]}</span>${CHECK[i]?`<p class="note">Cần hỏi lại giáo viên, có thể là ${CHECK[i]}.</p>`:''}</div>`}).join('')||'<p class="muted">Không có câu nào.</p>'}`).join('')}`;
+  if(r.missed.length)$('again').onclick=()=>start(r.missed);
+  $('back').onclick=home;scrollTo(0,0);
+}
+
+addEventListener('keydown',e=>{
+  if(view!=='quiz'||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase(),n='1234'.includes(k)?+k-1:'abcd'.indexOf(k);
+  if(k.length===1&&n>=0)app.querySelectorAll('.opt')[n]?.click();
+  else if(k==='enter'&&$('next')&&e.target.tagName!=='BUTTON')next();
+});
+setTheme();home();
+for(let n=0;n<40;n++){const f=document.createElement('i'),z=4+Math.random()*6;f.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${8+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;$('snow').appendChild(f)}
+</script>
+</body>
+</html>
